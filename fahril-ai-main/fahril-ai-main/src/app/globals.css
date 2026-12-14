@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07070d;
+  --foreground: #ecebf5;
+  --muted: #9b99b3;
+  --gold: #e6c684;
+  --violet: #8b6cff;
+  --line: rgba(255, 255, 255, 0.09);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-violet: var(--violet);
+  --color-line: var(--line);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+.aurora {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 25% 25%, rgba(139, 108, 255, 0.28), transparent 70%),
+    radial-gradient(35% 30% at 80% 20%, rgba(230, 198, 132, 0.14), transparent 70%),
+    radial-gradient(45% 35% at 60% 90%, rgba(64, 120, 255, 0.16), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes drift {
+  to { transform: translate3d(3%, 2%, 0) scale(1.05); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .rise { animation: none; }
+}
